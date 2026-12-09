@@ -1,0 +1,299 @@
+/* ===== FÄRGER OCH INSTÄLLNINGAR =====
+   CSS-variabler (--namn) gör att vi kan ändra ett värde på ett ställe
+   och få effekt i hela filen. De används med var(--namn). */
+:root {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --surface-light: #334155;
+  --border: #475569;
+  --text: #e2e8f0;
+  --muted-text: #94a3b8;
+  --primary: #38bdf8;
+  --primary-dark: #0284c7;
+  --danger: #f87171;
+  --danger-dark: #dc2626;
+  --warning: #fbbf24;
+  --warning-dark: #d97706;
+  --radius: 14px;
+}
+
+/* Gör att padding och border räknas in i elementens bredd,
+   vilket gör layouten lättare att förutse. */
+* {
+  box-sizing: border-box;
+}
+
+/* ===== SIDANS GRUND ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  /* Två svaga färgglimtar i hörnen ovanpå bakgrundsfärgen */
+  background:
+    radial-gradient(circle at top left, #1e3a8a 0, transparent 45%),
+    radial-gradient(circle at bottom right, #155e75 0, transparent 40%),
+    var(--background);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* Huvudbehållaren: centrerad och med begränsad bredd */
+.app {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ===== RUBRIKDELEN ===== */
+/* Flexbox lägger rubriken och räknaren bredvid varandra */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+}
+
+.app-header p {
+  margin: 6px 0 0;
+  color: var(--muted-text);
+  font-size: 14px;
+}
+
+/* Rutan som visar antal poster */
+.counter {
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--muted-text);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.counter span {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+/* ===== KORT ===== */
+/* Formuläret och listan ligger i varsitt kort */
+.card {
+  padding: 22px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.form-card h2 {
+  margin-bottom: 16px;
+}
+
+/* ===== FORMULÄR ===== */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+/* Inputfältet och knappen på samma rad */
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;          /* Fältet tar all ledig plats */
+  min-width: 0;     /* Gör att fältet kan krympa på små skärmar */
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Markerat fält får blå ram och en svag glöd */
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+/* ===== KNAPPAR ===== */
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* Tydlig markering när man navigerar med tangentbordet (Tab) */
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Liten "tryck-effekt" när knappen klickas */
+button:active {
+  transform: scale(0.97);
+}
+
+/* Huvudknappen (Lägg till / Spara) */
+#submit-button {
+  background: var(--primary);
+  color: #06283d;
+}
+
+#submit-button:hover {
+  background: var(--primary-dark);
+  color: white;
+}
+
+/* "Rensa alla" ser ut som en kontur-knapp */
+.ghost-button {
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--muted-text);
+  border: 1px solid var(--border);
+}
+
+.ghost-button:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Meddelandet under formuläret. min-height hindrar att sidan hoppar
+   när texten visas eller försvinner. */
+.message {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--primary);
+}
+
+/* ===== LISTAN ===== */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* Tar bort standardpunkterna */
+}
+
+/* Varje post: text till vänster, knappar till höger */
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+li span {
+  flex: 1;
+  overflow-wrap: anywhere; /* Långa ord bryts i stället för att spricka layouten */
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* Editera-knappen (gul) */
+.edit {
+  background: var(--warning);
+  color: #3f2d00;
+}
+
+.edit:hover {
+  background: var(--warning-dark);
+  color: white;
+}
+
+/* Ta bort-knappen (röd) */
+.delete {
+  background: var(--danger);
+  color: #3b0a0a;
+}
+
+.delete:hover {
+  background: var(--danger-dark);
+  color: white;
+}
+
+/* Visas när arrayen är tom */
+.empty {
+  justify-content: center;
+  color: var(--muted-text);
+  background: transparent;
+  border-style: dashed;
+}
+
+/* ===== MOBILANPASSNING =====
+   Gäller bara när skärmen är 520 px bred eller smalare. */
+@media (max-width: 520px) {
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row button {
+    width: 100%;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+}
